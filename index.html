@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lumen — point, tap, hear</title>
+<meta name="description" content="Lumen describes what your camera sees, out loud, in real time." />
+<meta name="theme-color" content="#f3e9d8" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Lumen" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Camera area — full field of view, letterboxed rather than cropped -->
+  <div class="camera">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas" hidden></canvas>
+
+    <header class="topbar">
+      <div class="wordmark">Lumen</div>
+      <button class="status-pill" id="statusPill" type="button" aria-label="Camera and description status. Tap to retry if there's a problem.">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText" role="status" aria-live="polite" aria-atomic="true">Starting camera…</span>
+      </button>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button>
+    </header>
+  </div>
+
+  <!-- Soft woven accent -->
+  <div class="weave" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Control panel: description scrolls beside it, big button on the right -->
+  <main class="control-panel">
+    <div class="desc-wrap">
+      <span class="sr-only">Lumen's description:</span>
+      <p class="desc-text" id="panelText" aria-live="polite">Tap the button, or press space, to describe what's in front of you.</p>
+    </div>
+
+    <button class="beacon" id="beaconBtn" aria-label="Describe what I see">
+      <span class="beacon-ring"></span>
+      <span class="beacon-core">
+        <svg class="beacon-icon-eye" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 12C4.6 7.2 8 4.8 12 4.8S19.4 7.2 22 12C19.4 16.8 16 19.2 12 19.2S4.6 16.8 2 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+        </svg>
+        <svg class="beacon-icon-spinner" width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 56"/>
+        </svg>
+      </span>
+    </button>
+  </main>
+
+  <audio id="ttsAudio" hidden></audio>
+
+  <!-- Settings drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="drawer" id="drawer" role="dialog" aria-label="Settings">
+    <h2>Settings</h2>
+    <p class="drawer-copy">Lumen uses the Gemini API to describe scenes.</p>
+    <div class="drawer-row">
+      <label for="voiceRate">Speech speed</label>
+      <input type="range" id="voiceRate" min="0.7" max="1.6" step="0.05" value="1.1" />
+    </div>
+    <button class="drawer-secondary" id="switchCamDrawerBtn" hidden type="button">Switch camera</button>
+    <button class="drawer-save" id="drawerSave" type="button">Save</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
