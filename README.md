@@ -108,7 +108,7 @@ No config needed — it's static files, and both platforms give you HTTPS automa
 
 <div align="center">
 
-**MIT Licensed** — see [`LICENSE`](./LICENSE)
+**Apache 2.0 Licensed** — see [`LICENSE`](./LICENSE)
 
 *Made for the PixelForge AI Hackathon* 🏆
 
